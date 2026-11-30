@@ -1,0 +1,20 @@
+import 'package:flutter/material.dart';
+
+import 'core/constants/app_theme.dart';
+import 'core/router/app_router.dart';
+
+class WardropApp extends StatelessWidget {
+  const WardropApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      title: 'Wardrop',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      // Dark theme follows once the "Theme / Dark" tokens are pulled from Figma.
+      themeMode: ThemeMode.light,
+      routerConfig: appRouter,
+    );
+  }
+}
