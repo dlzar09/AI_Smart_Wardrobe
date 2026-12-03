@@ -24,6 +24,7 @@ class AppTextField extends StatefulWidget {
     this.textCapitalization = TextCapitalization.none,
     this.onChanged,
     this.onSubmitted,
+    this.initialValue,
   });
 
   final String label;
@@ -39,12 +40,16 @@ class AppTextField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
 
+  /// Prefills the field (edit forms).
+  final String? initialValue;
+
   @override
   State<AppTextField> createState() => _AppTextFieldState();
 }
 
 class _AppTextFieldState extends State<AppTextField> {
   final _focusNode = FocusNode();
+  late final _controller = TextEditingController(text: widget.initialValue);
   bool _obscured = true;
 
   @override
@@ -56,6 +61,7 @@ class _AppTextFieldState extends State<AppTextField> {
   @override
   void dispose() {
     _focusNode.dispose();
+    _controller.dispose();
     super.dispose();
   }
 
@@ -101,6 +107,7 @@ class _AppTextFieldState extends State<AppTextField> {
                 ],
                 Expanded(
                   child: TextField(
+                    controller: _controller,
                     focusNode: _focusNode,
                     obscureText: widget.isPassword && _obscured,
                     obscuringCharacter: '•',

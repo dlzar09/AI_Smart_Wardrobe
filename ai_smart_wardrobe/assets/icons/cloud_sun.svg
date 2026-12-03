@@ -1,1 +1,10 @@
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#1C1A18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0.9379 0.9375)">
+<g id="Group">
+<path id="Vector" d="M9.06165 0.729167V2.39583" stroke-width="1.45833" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1A18"/>
+<path id="Vector_2" d="M3.16999 3.17083L4.34499 4.34583" stroke-width="1.45833" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1A18"/>
+<path id="Vector_3" d="M15.7283 9.0625H17.395" stroke-width="1.45833" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1A18"/>
+<path id="Vector_4" d="M14.9533 3.17083L13.7783 4.34583" stroke-width="1.45833" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1A18"/>
+<path id="Vector_5" d="M12.3508 9.60417C12.4534 8.98292 12.3779 8.34532 12.1331 7.76521C11.8882 7.18509 11.4841 6.68618 10.9675 6.32623C10.4509 5.96629 9.84284 5.76004 9.21384 5.73135C8.58483 5.70267 7.96057 5.85273 7.41332 6.16417" stroke-width="1.45833" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1A18"/>
+<path id="Vector_6" d="M9.89499 17.3958H4.89499C4.10663 17.3957 3.33449 17.1719 2.66825 16.7504C2.00202 16.3289 1.46902 15.7271 1.13117 15.0148C0.793325 14.3025 0.664485 13.509 0.759618 12.7264C0.854752 11.9438 1.16995 11.2042 1.66862 10.5936C2.16728 9.983 2.82894 9.52639 3.57675 9.27681C4.32456 9.02723 5.12783 8.99492 5.89327 9.18365C6.65871 9.37237 7.3549 9.77437 7.90099 10.343C8.44707 10.9116 8.82065 11.6234 8.97832 12.3958H9.89499C10.558 12.3958 11.1939 12.6592 11.6628 13.1281C12.1316 13.5969 12.395 14.2328 12.395 14.8958C12.395 15.5589 12.1316 16.1948 11.6628 16.6636C11.1939 17.1324 10.558 17.3958 9.89499 17.3958Z" stroke-width="1.45833" stroke-linecap="round" stroke-linejoin="round" stroke="#1C1A18"/>
+</g>
+</g></svg>

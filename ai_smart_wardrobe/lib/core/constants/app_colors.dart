@@ -43,6 +43,10 @@ abstract final class AppColors {
   // Status
   static const Color statusSuccess = Color(0xFF5F7552);
 
+  /// Light green behind success badges ("98%", "Background removed"),
+  /// matched to the design export (no token pulled yet).
+  static const Color statusSuccessSubtle = Color(0xFFE4EBDD);
+
   /// Not among the tokens read from Figma yet; a warm red that fits the
   /// palette. Replace with `color/status/error` once it is pulled.
   static const Color statusError = Color(0xFFB3402F);

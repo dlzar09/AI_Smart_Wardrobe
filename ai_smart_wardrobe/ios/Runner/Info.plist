@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Wardrop uses the camera to photograph your clothes so AI can tag them.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Wardrop lets you add clothes from photos you already have.</string>
 </dict>
 </plist>

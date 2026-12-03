@@ -17,6 +17,9 @@ abstract class SetupLocalDataSource {
 
   Future<void> savePreferences(StylePreferencesModel preferences);
 
+  /// Saved choices, or empty preferences if setup was skipped.
+  StylePreferencesModel getPreferences();
+
   bool isSetupCompleted();
 }
 
@@ -105,6 +108,19 @@ class SetupLocalDataSourceImpl implements SetupLocalDataSource {
         ) &&
         await _prefs.setBool(StorageKeys.setupCompleted, true);
     if (!saved) throw const CacheException();
+  }
+
+  @override
+  StylePreferencesModel getPreferences() {
+    final raw = _prefs.getString(StorageKeys.stylePreferences);
+    if (raw == null) return const StylePreferencesModel();
+    try {
+      return StylePreferencesModel.fromJson(
+        jsonDecode(raw) as Map<String, dynamic>,
+      );
+    } on Object {
+      throw const CacheException();
+    }
   }
 
   @override

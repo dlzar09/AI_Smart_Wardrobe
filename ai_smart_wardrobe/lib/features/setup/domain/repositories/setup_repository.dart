@@ -12,5 +12,7 @@ abstract class SetupRepository {
     StylePreferencesEntity preferences,
   );
 
+  Future<Either<Failure, StylePreferencesEntity>> getPreferences();
+
   Future<Either<Failure, bool>> isSetupCompleted();
 }

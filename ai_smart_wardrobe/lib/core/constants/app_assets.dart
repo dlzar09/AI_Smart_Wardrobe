@@ -24,6 +24,39 @@ abstract final class AppAssets {
   static const String sneakersWhite =
       'assets/images/wardrobe/sneakers_white.png';
   static const String coatCamel = 'assets/images/wardrobe/coat_camel.png';
+  static const String topBreton = 'assets/images/wardrobe/top_breton.png';
+  static const String jeansIndigo = 'assets/images/wardrobe/jeans_indigo.png';
+  static const String bagTan = 'assets/images/wardrobe/bag_tan.png';
+  static const String watchGold = 'assets/images/wardrobe/watch_gold.png';
+  static const String heelsBlack = 'assets/images/wardrobe/heels_black.png';
+  static const String trousersCharcoal =
+      'assets/images/wardrobe/trousers_charcoal.png';
+
+  static const String beltBlack =
+      'assets/images/wardrobe/belt_black.png';
+  static const String bootsTan =
+      'assets/images/wardrobe/boots_tan.png';
+  static const String dressBlackWrap =
+      'assets/images/wardrobe/dress_black_wrap.png';
+  static const String earringsGold =
+      'assets/images/wardrobe/earrings_gold.png';
+  static const String loafersBlack =
+      'assets/images/wardrobe/loafers_black.png';
+  static const String rawUploadSweater =
+      'assets/images/wardrobe/raw_upload_sweater.png';
+  static const String shirtSilkIvory =
+      'assets/images/wardrobe/shirt_silk_ivory.png';
+  static const String skirtSatinBlack =
+      'assets/images/wardrobe/skirt_satin_black.png';
+  static const String sunglassesTortoise =
+      'assets/images/wardrobe/sunglasses_tortoise.png';
+  static const String topBlackKnit =
+      'assets/images/wardrobe/top_black_knit.png';
+  static const String trousersSand =
+      'assets/images/wardrobe/trousers_sand.png';
+
+  // Profile
+  static const String avatarSara = 'assets/images/profile/avatar_sara.png';
 }
 
 /// Icon set (24px grid, 1.75 stroke). Brand glyphs keep their own colors.
@@ -46,6 +79,31 @@ enum AppIcons {
   umbrella('umbrella'),
   clock('clock'),
   cloudSun('cloud_sun'),
+  home('home'),
+  shirt('shirt'),
+  sparklesNav('sparkles_nav'),
+  calendar('calendar'),
+  chevronRight('chevron_right'),
+  bell('bell'),
+  search('search'),
+  sliders('sliders'),
+  plus('plus'),
+  heart('heart'),
+  heartFilled('heart_filled'),
+  close('x'),
+  more('more'),
+  mic('mic'),
+  pencil('pencil'),
+  trash('trash'),
+  refresh('refresh'),
+  tag('tag'),
+  scan('scan'),
+  zap('zap'),
+  layers('layers'),
+  alert('alert'),
+  flipCamera('flip_camera'),
+  palette('palette'),
+  crop('crop'),
   apple('apple', tintable: false),
   google('google', tintable: false);
 

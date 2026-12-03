@@ -36,6 +36,15 @@ class SetupRepositoryImpl implements SetupRepository {
   }
 
   @override
+  Future<Either<Failure, StylePreferencesEntity>> getPreferences() async {
+    try {
+      return Right(_localDataSource.getPreferences());
+    } on CacheException catch (e) {
+      return Left(CacheFailure(e.message));
+    }
+  }
+
+  @override
   Future<Either<Failure, bool>> isSetupCompleted() async =>
       Right(_localDataSource.isSetupCompleted());
 }

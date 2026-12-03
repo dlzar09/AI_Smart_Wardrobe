@@ -43,6 +43,10 @@ dependencies:
   flutter_svg: ^2.3.4
   google_fonts: ^8.2.1
   shared_preferences: ^2.5.6
+  camera: ^0.12.0+2
+  image_picker: ^1.2.4
+  path_provider: ^2.1.6
+  intl: ^0.20.3
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +76,7 @@ flutter:
     - assets/images/onboarding/
     - assets/images/styles/
     - assets/images/wardrobe/
+    - assets/images/profile/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
