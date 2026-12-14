@@ -5,7 +5,7 @@ import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/match_score.dart';
-import '../../domain/entities/outfit_entity.dart';
+import '../../../outfits/domain/entities/outfit_entity.dart';
 import 'ai_insight.dart';
 import 'outfit_board.dart';
 
@@ -19,6 +19,7 @@ class TodaysOutfitCard extends StatelessWidget {
     required this.onTryAnother,
     required this.onStyleOccasion,
     this.onAddPiece,
+    this.onOpen,
   });
 
   final OutfitEntity outfit;
@@ -26,6 +27,9 @@ class TodaysOutfitCard extends StatelessWidget {
   final VoidCallback onTryAnother;
   final VoidCallback onStyleOccasion;
   final VoidCallback? onAddPiece;
+
+  /// Opens the full result (breakdown, swaps, save).
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +45,7 @@ class TodaysOutfitCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '$label · ${outfit.occasion}'.toUpperCase(),
+                      '$label · ${outfit.context ?? outfit.occasion.label}'.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.overline
@@ -62,7 +66,10 @@ class TodaysOutfitCard extends StatelessWidget {
             ],
           ),
         ),
-        OutfitBoard(items: outfit.items, onAdd: onAddPiece),
+        GestureDetector(
+          onTap: onOpen,
+          child: OutfitBoard(items: outfit.items, onAdd: onAddPiece),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 2, 4, 0),
           child: AiInsight(text: outfit.explanation),

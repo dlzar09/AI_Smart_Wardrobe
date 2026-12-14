@@ -28,6 +28,8 @@ class HomeState extends Equatable {
     this.restyleStep = 0,
     this.styleNames = const [],
     this.message,
+    this.upcoming = const [],
+    this.unit = TemperatureUnit.celsius,
   });
 
   static const int piecesToUnlock = 5;
@@ -51,6 +53,21 @@ class HomeState extends Equatable {
   /// Explains [HomeStatus.incomplete].
   final String? message;
 
+  /// Planner events from today on, soonest first.
+  final List<EventEntity> upcoming;
+  final TemperatureUnit unit;
+
+  /// Today's event that hasn't finished yet: Home dresses for it.
+  EventEntity? get todaysEvent {
+    final now = DateTime.now();
+    for (final e in upcoming) {
+      if (DateUtils.isSameDay(e.start, now) && (e.end ?? e.start).isAfter(now)) {
+        return e;
+      }
+    }
+    return null;
+  }
+
   int get newThisWeek => wardrobe
       .where((i) => DateTime.now().difference(i.addedAt).inDays < 7)
       .length;
@@ -69,6 +86,8 @@ class HomeState extends Equatable {
     int? restyleStep,
     List<String>? styleNames,
     String? Function()? message,
+    List<EventEntity>? upcoming,
+    TemperatureUnit? unit,
   }) =>
       HomeState(
         status: status ?? this.status,
@@ -81,6 +100,8 @@ class HomeState extends Equatable {
         restyleStep: restyleStep ?? this.restyleStep,
         styleNames: styleNames ?? this.styleNames,
         message: message != null ? message() : this.message,
+        upcoming: upcoming ?? this.upcoming,
+        unit: unit ?? this.unit,
       );
 
   @override
@@ -95,5 +116,7 @@ class HomeState extends Equatable {
         restyleStep,
         styleNames,
         message,
+        upcoming,
+        unit,
       ];
 }

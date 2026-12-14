@@ -16,6 +16,9 @@ abstract class AuthLocalDataSource {
   UserModel? getCachedUser();
 
   Future<void> clear();
+
+  /// Wipes every stored record (account deletion).
+  Future<void> clearEverything();
 }
 
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
@@ -43,4 +46,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
 
   @override
   Future<void> clear() => _prefs.remove(StorageKeys.cachedUser);
+
+  @override
+  Future<void> clearEverything() => _prefs.clear();
 }

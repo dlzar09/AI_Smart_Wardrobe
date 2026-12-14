@@ -9,6 +9,8 @@ import '../../features/auth/presentation/cubit/sign_up_cubit.dart';
 import '../../features/auth/presentation/screens/sign_in_screen.dart';
 import '../../features/auth/presentation/screens/sign_up_screen.dart';
 import '../../features/auth/presentation/screens/welcome_screen.dart';
+import '../../features/favorites/presentation/cubit/favorites_cubit.dart';
+import '../../features/favorites/presentation/screens/favorites_screen.dart';
 import '../../features/home/presentation/cubit/home_cubit.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/onboarding/presentation/cubit/onboarding_cubit.dart';
@@ -20,8 +22,32 @@ import '../../features/setup/presentation/screens/setup_colors_screen.dart';
 import '../../features/setup/presentation/screens/setup_first_upload_screen.dart';
 import '../../features/setup/presentation/screens/setup_location_screen.dart';
 import '../../features/setup/presentation/screens/setup_style_screen.dart';
+import '../../features/outfits/domain/entities/occasion.dart';
+import '../../features/outfits/domain/entities/outfit_entity.dart';
+import '../../features/planner/presentation/cubit/create_event_cubit.dart';
+import '../../features/planner/presentation/cubit/event_detail_cubit.dart';
+import '../../features/planner/presentation/cubit/planner_cubit.dart';
+import '../../features/planner/presentation/screens/create_event_screen.dart';
+import '../../features/planner/presentation/screens/event_detail_screen.dart';
+import '../../features/planner/presentation/screens/planned_outfits_screen.dart';
+import '../../features/planner/presentation/screens/planner_screen.dart';
+import '../../features/profile/presentation/cubit/account_cubit.dart';
 import '../../features/profile/presentation/cubit/profile_cubit.dart';
+import '../../features/profile/presentation/cubit/settings_cubits.dart';
+import '../../features/profile/presentation/screens/account_screen.dart';
+import '../../features/profile/presentation/screens/notifications_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/profile/presentation/screens/style_preferences_screen.dart';
+import '../../features/profile/presentation/screens/weather_location_screen.dart';
+import '../../features/recommendations/presentation/cubit/recommendation_cubit.dart';
+import '../../features/recommendations/presentation/screens/alternatives_screen.dart';
+import '../../features/recommendations/presentation/screens/generating_screen.dart';
+import '../../features/recommendations/presentation/screens/incomplete_outfit_screen.dart';
+import '../../features/recommendations/presentation/screens/recommendation_result_screen.dart';
+import '../../features/recommendations/presentation/screens/style_occasion_screen.dart';
+import '../../features/stylist/presentation/cubit/stylist_cubit.dart';
+import '../../features/stylist/presentation/screens/conversation_history_screen.dart';
+import '../../features/stylist/presentation/screens/stylist_screen.dart';
 import '../../features/wardrobe/presentation/cubit/add_item_cubit.dart';
 import '../../features/wardrobe/presentation/cubit/clothing_detail_cubit.dart';
 import '../../features/wardrobe/presentation/cubit/item_form_cubit.dart';
@@ -33,7 +59,6 @@ import '../../features/wardrobe/presentation/screens/item_form_screen.dart';
 import '../../features/wardrobe/presentation/screens/review_details_screen.dart';
 import '../../features/wardrobe/presentation/screens/wardrobe_screen.dart';
 import '../di/injection_container.dart';
-import '../widgets/coming_soon_screen.dart';
 import '../widgets/main_shell.dart';
 import 'app_routes.dart';
 
@@ -146,6 +171,45 @@ final GoRouter appRouter = GoRouter(
         child: const ItemFormScreen(),
       ),
     ),
+    // 05 · Style an occasion: one RecommendationCubit from the occasion
+    // picker to the result. `/style/result` can also be opened directly with
+    // an OutfitEntity as `extra` (Home, Favorites, Stylist).
+    ShellRoute(
+      builder: (context, state, child) => BlocProvider(
+        create: (_) => sl<RecommendationCubit>()
+          ..init(
+            occasion: Occasion.values
+                .where((o) => o.name == state.uri.queryParameters['occasion'])
+                .firstOrNull,
+          ),
+        child: child,
+      ),
+      routes: [
+        GoRoute(
+          path: AppRoutes.style,
+          builder: (context, state) => const StyleOccasionScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.styleGenerating,
+          builder: (context, state) => const GeneratingScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.styleResult,
+          builder: (context, state) => _OpenOutfit(
+            outfit: state.extra is OutfitEntity ? state.extra! as OutfitEntity : null,
+            child: const RecommendationResultScreen(),
+          ),
+        ),
+        GoRoute(
+          path: AppRoutes.styleAlternatives,
+          builder: (context, state) => const AlternativesScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.styleIncomplete,
+          builder: (context, state) => const IncompleteOutfitScreen(),
+        ),
+      ],
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) =>
           MainShell(navigationShell: navigationShell),
@@ -194,26 +258,135 @@ final GoRouter appRouter = GoRouter(
             ),
           ],
         ),
-        _tab(
-          AppRoutes.stylist,
-          (_) => const ComingSoonScreen(
-            title: 'AI Stylist',
-            message: 'Chat with your stylist arrives in a later step.',
-          ),
+        // 06 · AI Stylist: chat and history share one StylistCubit.
+        StatefulShellBranch(
+          routes: [
+            ShellRoute(
+              builder: (context, state, child) => BlocProvider(
+                create: (_) => sl<StylistCubit>()..load(),
+                child: child,
+              ),
+              routes: [
+                GoRoute(
+                  path: AppRoutes.stylist,
+                  builder: (context, state) => const StylistScreen(),
+                ),
+                GoRoute(
+                  path: AppRoutes.stylistHistory,
+                  builder: (context, state) => const ConversationHistoryScreen(),
+                ),
+              ],
+            ),
+          ],
         ),
-        _tab(
-          AppRoutes.planner,
-          (_) => const ComingSoonScreen(
-            title: 'Planner',
-            message: 'Plan outfits for your calendar in a later step.',
-          ),
+        // 07 · Planner
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.planner,
+              builder: (context, state) => BlocProvider(
+                create: (_) => sl<PlannerCubit>()..load(),
+                child: const PlannerScreen(),
+              ),
+              routes: [
+                GoRoute(
+                  path: 'new',
+                  parentNavigatorKey: _rootNavigatorKey,
+                  builder: (context, state) => BlocProvider(
+                    create: (_) => sl<CreateEventCubit>(
+                      param1: DateTime.tryParse(
+                        state.uri.queryParameters['date'] ?? '',
+                      ),
+                    ),
+                    child: const CreateEventScreen(),
+                  ),
+                ),
+                GoRoute(
+                  path: 'event/:id',
+                  parentNavigatorKey: _rootNavigatorKey,
+                  builder: (context, state) => BlocProvider(
+                    create: (_) => sl<EventDetailCubit>(
+                      param1: state.pathParameters['id']!,
+                    )..load(),
+                    child: const EventDetailScreen(),
+                  ),
+                ),
+                GoRoute(
+                  path: 'planned',
+                  parentNavigatorKey: _rootNavigatorKey,
+                  builder: (context, state) => BlocProvider(
+                    create: (_) => sl<PlannerCubit>()..load(),
+                    child: PlannedOutfitsScreen(
+                      justPlannedId: state.uri.queryParameters['planned'],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
-        _tab(
-          AppRoutes.profile,
-          (_) => BlocProvider(
-            create: (_) => sl<ProfileCubit>()..load(),
-            child: const ProfileScreen(),
-          ),
+        // 08 · Profile; Favorites stays inside the tab.
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.profile,
+              builder: (context, state) => BlocProvider(
+                create: (_) => sl<ProfileCubit>()..load(),
+                child: const ProfileScreen(),
+              ),
+              routes: [
+                GoRoute(
+                  path: 'favorites',
+                  builder: (context, state) => BlocProvider(
+                    create: (_) =>
+                        sl<FavoritesCubit>(param1: LibraryTab.saved)..load(),
+                    child: const FavoritesScreen(),
+                  ),
+                ),
+                GoRoute(
+                  path: 'history',
+                  parentNavigatorKey: _rootNavigatorKey,
+                  builder: (context, state) => BlocProvider(
+                    create: (_) =>
+                        sl<FavoritesCubit>(param1: LibraryTab.history)..load(),
+                    child: const FavoritesScreen(standalone: true),
+                  ),
+                ),
+                GoRoute(
+                  path: 'style',
+                  parentNavigatorKey: _rootNavigatorKey,
+                  builder: (context, state) => BlocProvider(
+                    create: (_) => sl<StylePreferencesCubit>()..load(),
+                    child: const StylePreferencesScreen(),
+                  ),
+                ),
+                GoRoute(
+                  path: 'notifications',
+                  parentNavigatorKey: _rootNavigatorKey,
+                  builder: (context, state) => BlocProvider(
+                    create: (_) => sl<NotificationsCubit>()..load(),
+                    child: const NotificationsScreen(),
+                  ),
+                ),
+                GoRoute(
+                  path: 'weather',
+                  parentNavigatorKey: _rootNavigatorKey,
+                  builder: (context, state) => BlocProvider(
+                    create: (_) => sl<WeatherLocationCubit>()..load(),
+                    child: const WeatherLocationScreen(),
+                  ),
+                ),
+                GoRoute(
+                  path: 'account',
+                  parentNavigatorKey: _rootNavigatorKey,
+                  builder: (context, state) => BlocProvider(
+                    create: (_) => sl<AccountCubit>()..load(),
+                    child: const AccountScreen(),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ],
     ),
@@ -226,3 +399,29 @@ StatefulShellBranch _tab(String path, WidgetBuilder builder) =>
         GoRoute(path: path, builder: (context, state) => builder(context)),
       ],
     );
+
+/// Shows an outfit made elsewhere in the recommendation result screen.
+class _OpenOutfit extends StatefulWidget {
+  const _OpenOutfit({required this.outfit, required this.child});
+
+  final OutfitEntity? outfit;
+  final Widget child;
+
+  @override
+  State<_OpenOutfit> createState() => _OpenOutfitState();
+}
+
+class _OpenOutfitState extends State<_OpenOutfit> {
+  @override
+  void initState() {
+    super.initState();
+    final outfit = widget.outfit;
+    final cubit = context.read<RecommendationCubit>();
+    if (outfit != null && cubit.state.outfit?.id != outfit.id) {
+      cubit.openOutfit(outfit);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}

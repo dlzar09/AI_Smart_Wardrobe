@@ -22,6 +22,29 @@ abstract final class AppRoutes {
   static String item(String id) => '/wardrobe/item/$id';
   static String editItem(String id) => '/wardrobe/item/$id/edit';
 
+  // AI outfit recommendations
+  static const String style = '/style';
+  static const String styleGenerating = '/style/generating';
+  static const String styleResult = '/style/result';
+  static const String styleAlternatives = '/style/alternatives';
+  static const String styleIncomplete = '/style/incomplete';
+
+  // Planner (full-screen, above the tabs)
+  static const String plannerNew = '/planner/new';
+  static String event(String id) => '/planner/event/$id';
+  static const String plannedOutfits = '/planner/planned';
+
+  // AI stylist
+  static const String stylistHistory = '/stylist/history';
+
+  // Profile
+  static const String favorites = '/profile/favorites';
+  static const String outfitHistory = '/profile/history';
+  static const String stylePreferences = '/profile/style';
+  static const String notifications = '/profile/notifications';
+  static const String weatherLocation = '/profile/weather';
+  static const String account = '/profile/account';
+
   // Add-item flow
   static const String addCamera = '/add/camera';
   static const String addAnalysis = '/add/analysis';

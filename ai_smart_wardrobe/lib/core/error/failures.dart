@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 /// A user-presentable error returned from the domain layer.
-sealed class Failure extends Equatable {
+abstract class Failure extends Equatable {
   const Failure(this.message);
 
   final String message;

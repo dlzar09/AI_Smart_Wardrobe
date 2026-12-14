@@ -21,4 +21,15 @@ abstract class AuthRepository {
   Future<Either<Failure, UserEntity?>> getCurrentUser();
 
   Future<Either<Failure, Unit>> signOut();
+
+  /// Account screen: name, email, phone and photo.
+  Future<Either<Failure, UserEntity>> updateProfile({
+    required String fullName,
+    required String email,
+    String? phone,
+    String? photoPath,
+  });
+
+  /// Removes the account and everything stored on this device.
+  Future<Either<Failure, Unit>> deleteAccount();
 }

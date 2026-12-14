@@ -4,7 +4,9 @@ import '../constants/app_colors.dart';
 import '../constants/app_spacing.dart';
 
 /// Sticky "Action Bar": canvas background, hairline top border, actions
-/// stacked with 8px gaps, sitting above the home-indicator safe area.
+/// stacked with 8px gaps, sitting above the home-indicator safe area — and
+/// above the keyboard while one is open, so forms can be submitted directly.
+/// Always used as a Scaffold's `bottomNavigationBar`.
 class BottomActionBar extends StatelessWidget {
   const BottomActionBar({super.key, required this.children});
 
@@ -12,7 +14,8 @@ class BottomActionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    final bar = DecoratedBox(
       decoration: const BoxDecoration(
         color: AppColors.bgCanvas,
         border: Border(top: BorderSide(color: AppColors.borderSubtle)),
@@ -39,5 +42,6 @@ class BottomActionBar extends StatelessWidget {
         ),
       ),
     );
+    return Padding(padding: EdgeInsets.only(bottom: keyboard), child: bar);
   }
 }

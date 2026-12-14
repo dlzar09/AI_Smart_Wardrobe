@@ -65,6 +65,43 @@ class AuthRepositoryImpl implements AuthRepository {
     return const Right(unit);
   }
 
+  @override
+  Future<Either<Failure, UserEntity>> updateProfile({
+    required String fullName,
+    required String email,
+    String? phone,
+    String? photoPath,
+  }) async {
+    try {
+      final current = _local.getCachedUser();
+      if (current == null) return const Left(AuthFailure('You’re signed out.'));
+      final updated = UserModel(
+        id: current.id,
+        fullName: fullName,
+        email: email,
+        provider: current.provider,
+        phone: phone,
+        photoPath: photoPath,
+        accessToken: current.accessToken,
+      );
+      await _local.cacheUser(updated);
+      return Right(updated);
+    } on CacheException catch (e) {
+      return Left(CacheFailure(e.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> deleteAccount() async {
+    try {
+      await _remote.signOut();
+    } on Exception {
+      // Local deletion must work offline too.
+    }
+    await _local.clearEverything();
+    return const Right(unit);
+  }
+
   Future<Either<Failure, UserEntity>> _authenticate(
     Future<UserModel> Function() request,
   ) async {

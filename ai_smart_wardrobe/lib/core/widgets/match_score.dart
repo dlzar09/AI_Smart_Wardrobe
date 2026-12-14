@@ -22,9 +22,18 @@ class MatchScore extends StatelessWidget {
       child: SizedBox.square(
         dimension: size,
         child: CustomPaint(
-          painter: _RingPainter(progress: value / 100, color: color),
+          painter: _RingPainter(
+            progress: value / 100,
+            color: color,
+            stroke: size * 0.09,
+          ),
           child: Center(
-            child: Text('$value', style: AppTextStyles.labelSmall),
+            child: Text(
+              '$value',
+              style: AppTextStyles.labelSmall.copyWith(
+                fontSize: size >= 56 ? size * 0.3 : null,
+              ),
+            ),
           ),
         ),
       ),
@@ -33,17 +42,22 @@ class MatchScore extends StatelessWidget {
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.progress, required this.color});
+  _RingPainter({
+    required this.progress,
+    required this.color,
+    required this.stroke,
+  });
 
   final double progress;
   final Color color;
 
-  static const _stroke = 3.96;
+  /// 3.96 at the 44px default.
+  final double stroke;
 
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    final arcRect = rect.deflate(_stroke / 2);
+    final arcRect = rect.deflate(stroke / 2);
     canvas.drawArc(
       arcRect,
       0,
@@ -51,7 +65,7 @@ class _RingPainter extends CustomPainter {
       false,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = _stroke
+        ..strokeWidth = stroke
         ..color = AppColors.bgMuted,
     );
     canvas.drawArc(
@@ -61,12 +75,12 @@ class _RingPainter extends CustomPainter {
       false,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = _stroke
+        ..strokeWidth = stroke
         ..color = color,
     );
   }
 
   @override
   bool shouldRepaint(_RingPainter old) =>
-      old.progress != progress || old.color != color;
+      old.progress != progress || old.color != color || old.stroke != stroke;
 }

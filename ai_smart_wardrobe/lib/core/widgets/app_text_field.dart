@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../constants/app_assets.dart';
 import '../constants/app_colors.dart';
@@ -25,6 +26,7 @@ class AppTextField extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     this.initialValue,
+    this.autofocus = false,
   });
 
   final String label;
@@ -43,6 +45,9 @@ class AppTextField extends StatefulWidget {
   /// Prefills the field (edit forms).
   final String? initialValue;
 
+  /// Focus (and open the keyboard) as soon as the field appears.
+  final bool autofocus;
+
   @override
   State<AppTextField> createState() => _AppTextFieldState();
 }
@@ -56,6 +61,16 @@ class _AppTextFieldState extends State<AppTextField> {
   void initState() {
     super.initState();
     _focusNode.addListener(() => setState(() {}));
+  }
+
+  /// A tap on the box focuses the field. If it is already focused (Android
+  /// Back hid the keyboard but kept focus), ask for the keyboard again.
+  void _onBoxTap() {
+    if (_focusNode.hasFocus) {
+      SystemChannels.textInput.invokeMethod<void>('TextInput.show');
+    } else {
+      _focusNode.requestFocus();
+    }
   }
 
   @override
@@ -72,8 +87,8 @@ class _AppTextFieldState extends State<AppTextField> {
     final borderColor = hasError
         ? AppColors.statusError
         : focused
-            ? AppColors.borderStrong
-            : AppColors.borderDefault;
+        ? AppColors.borderStrong
+        : AppColors.borderDefault;
     final helper = widget.errorText ?? widget.helperText;
 
     return Column(
@@ -81,67 +96,76 @@ class _AppTextFieldState extends State<AppTextField> {
       children: [
         Text(
           widget.label,
-          style:
-              AppTextStyles.labelMedium.copyWith(color: AppColors.textSecondary),
+          style: AppTextStyles.labelMedium.copyWith(
+            color: AppColors.textSecondary,
+          ),
         ),
         const SizedBox(height: AppSpacing.s8),
-        GestureDetector(
-          onTap: _focusNode.requestFocus,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            height: 52,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
-            decoration: BoxDecoration(
-              color: AppColors.bgSurface,
-              borderRadius: BorderRadius.circular(AppRadius.md),
-              border: Border.all(
-                color: borderColor,
-                width: focused || hasError ? 1.5 : 1,
-              ),
-            ),
-            child: Row(
-              children: [
-                if (widget.leadingIcon != null) ...[
-                  AppIcon(widget.leadingIcon!),
-                  const SizedBox(width: AppSpacing.s12),
-                ],
-                Expanded(
-                  child: TextField(
-                    controller: _controller,
-                    focusNode: _focusNode,
-                    obscureText: widget.isPassword && _obscured,
-                    obscuringCharacter: '•',
-                    keyboardType: widget.keyboardType,
-                    textInputAction: widget.textInputAction,
-                    autofillHints: widget.autofillHints,
-                    textCapitalization: widget.textCapitalization,
-                    onChanged: widget.onChanged,
-                    onSubmitted: widget.onSubmitted,
-                    style: AppTextStyles.bodyLarge,
-                    cursorColor: AppColors.accentDefault,
-                    cursorWidth: 1.5,
-                    decoration: InputDecoration.collapsed(
-                      hintText: widget.hint,
-                      hintStyle: AppTextStyles.bodyLarge
-                          .copyWith(color: AppColors.textTertiary),
-                    ),
-                  ),
+        TextFieldTapRegion(
+          child: GestureDetector(
+            onTap: _onBoxTap,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 150),
+              height: 52,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+              decoration: BoxDecoration(
+                color: AppColors.bgSurface,
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                border: Border.all(
+                  color: borderColor,
+                  width: focused || hasError ? 1.5 : 1,
                 ),
-                if (widget.isPassword) ...[
-                  const SizedBox(width: AppSpacing.s12),
-                  Semantics(
-                    button: true,
-                    label: _obscured ? 'Show password' : 'Hide password',
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () => setState(() => _obscured = !_obscured),
-                      child: AppIcon(
-                        _obscured ? AppIcons.eye : AppIcons.eyeOff,
+              ),
+              child: Row(
+                children: [
+                  if (widget.leadingIcon != null) ...[
+                    AppIcon(widget.leadingIcon!),
+                    const SizedBox(width: AppSpacing.s12),
+                  ],
+                  Expanded(
+                    child: TextField(
+                      controller: _controller,
+                      focusNode: _focusNode,
+                      autofocus: widget.autofocus,
+                      // Tapping anywhere outside the field closes the keyboard.
+                      onTapOutside: (_) => _focusNode.unfocus(),
+                      // Keep the field clear of the action bar above the keyboard.
+                      scrollPadding: const EdgeInsets.fromLTRB(20, 20, 20, 140),
+                      obscureText: widget.isPassword && _obscured,
+                      obscuringCharacter: '•',
+                      keyboardType: widget.keyboardType,
+                      textInputAction: widget.textInputAction,
+                      autofillHints: widget.autofillHints,
+                      textCapitalization: widget.textCapitalization,
+                      onChanged: widget.onChanged,
+                      onSubmitted: widget.onSubmitted,
+                      style: AppTextStyles.bodyLarge,
+                      cursorColor: AppColors.accentDefault,
+                      cursorWidth: 1.5,
+                      decoration: InputDecoration.collapsed(
+                        hintText: widget.hint,
+                        hintStyle: AppTextStyles.bodyLarge.copyWith(
+                          color: AppColors.textTertiary,
+                        ),
                       ),
                     ),
                   ),
+                  if (widget.isPassword) ...[
+                    const SizedBox(width: AppSpacing.s12),
+                    Semantics(
+                      button: true,
+                      label: _obscured ? 'Show password' : 'Hide password',
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => setState(() => _obscured = !_obscured),
+                        child: AppIcon(
+                          _obscured ? AppIcons.eye : AppIcons.eyeOff,
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

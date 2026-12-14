@@ -118,7 +118,13 @@ class AppButton extends StatelessWidget {
           shape: shape,
           clipBehavior: Clip.antiAlias,
           child: InkWell(
-            onTap: enabled ? onPressed : null,
+            onTap: enabled
+                ? () {
+                    // Never leave a half-open keyboard behind an action.
+                    FocusManager.instance.primaryFocus?.unfocus();
+                    onPressed!();
+                  }
+                : null,
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: _horizontalPadding),
               child: Center(widthFactor: 1, child: content),

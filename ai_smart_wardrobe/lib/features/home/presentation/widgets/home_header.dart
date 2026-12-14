@@ -6,7 +6,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/constants/app_text_styles.dart';
 import '../../../../core/widgets/app_icon.dart';
-import '../../domain/entities/weather_entity.dart';
+import '../../../weather/domain/entities/weather_entity.dart';
 
 /// Weather pill, notifications, avatar, then date and greeting.
 class HomeHeader extends StatelessWidget {
@@ -14,12 +14,14 @@ class HomeHeader extends StatelessWidget {
     super.key,
     required this.firstName,
     required this.weather,
+    this.unit = TemperatureUnit.celsius,
     this.onNotifications,
     this.onAvatar,
   });
 
   final String? firstName;
   final WeatherEntity? weather;
+  final TemperatureUnit unit;
   final VoidCallback? onNotifications;
   final VoidCallback? onAvatar;
 
@@ -45,7 +47,7 @@ class HomeHeader extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: weather == null
                     ? const SizedBox.shrink()
-                    : WeatherPill(weather: weather!),
+                    : WeatherPill(weather: weather!, unit: unit),
               ),
             ),
             const SizedBox(width: AppSpacing.s8),
@@ -71,9 +73,14 @@ class HomeHeader extends StatelessWidget {
 
 /// Weather Pill: compact weather summary.
 class WeatherPill extends StatelessWidget {
-  const WeatherPill({super.key, required this.weather});
+  const WeatherPill({
+    super.key,
+    required this.weather,
+    this.unit = TemperatureUnit.celsius,
+  });
 
   final WeatherEntity weather;
+  final TemperatureUnit unit;
 
   @override
   Widget build(BuildContext context) {
@@ -87,9 +94,9 @@ class WeatherPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const AppIcon(AppIcons.cloudSun),
+          AppIcon(weather.condition.icon),
           const SizedBox(width: AppSpacing.s8),
-          Text('${weather.temperature}°', style: AppTextStyles.labelLarge),
+          Text(weather.temperature.degrees(unit), style: AppTextStyles.labelLarge),
           const SizedBox(width: AppSpacing.s8),
           Flexible(
             child: Text(
